@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+.tox/
+.pytest_cache/
+dist/
+*.bak
+.DS_Store
