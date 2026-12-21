@@ -1,8 +1,8 @@
-# [<img src="https://s3.internetdata.io/internetdata-public/brand/mark.svg" alt="InternetData" height="28"/>](https://internetdata.io/) InternetData for QRadar SOAR
+# [<img src="https://s3.internetdata.io/internetdata-public/brand/mark.svg" alt="InternetData" height="28"/>](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=qradar-plugin) InternetData for QRadar SOAR
 
 [![license](https://img.shields.io/github/license/internetdata/qradar-plugin)](LICENSE)
 
-The [InternetData](https://internetdata.io) app for IBM QRadar SOAR. It looks up an IP Address artifact from its Actions menu and writes the answer as a note on the incident: where the address is, its network and company, its abuse contact, and whether it's a VPN, a proxy, a Tor exit, a privacy relay or hosting.
+The [InternetData](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=qradar-plugin) app for IBM QRadar SOAR. It looks up an IP Address artifact from its Actions menu and writes the answer as a note on the incident: where the address is, its network and company, its abuse contact, and whether it's a VPN, a proxy, a Tor exit, a privacy relay or hosting.
 
 ## Getting Started
 
@@ -15,7 +15,7 @@ pip install resilient-sdk
 resilient-sdk package -p fn_internetdata --validate
 ```
 
-That writes `fn_internetdata/dist/app-fn_internetdata-<version>.zip`. Then set `api_key` in the app's configuration to a key from https://app.internetdata.io/api/keys. A free key, with no card, answers the basics; a [paid plan](https://internetdata.io/pricing), at the volume you need, adds the rest. The app's **Test** button reads the key's details and spends no lookup.
+That writes `fn_internetdata/dist/app-fn_internetdata-<version>.zip`. Then set `api_key` in the app's configuration to a key from [app.internetdata.io/api/keys](https://app.internetdata.io/api/keys?utm_source=readme&utm_medium=referral&utm_campaign=qradar-plugin). A free key, with no card, answers the basics; a [paid plan](https://internetdata.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=qradar-plugin), at the volume you need, adds the rest. The app's **Test** button reads the key's details and spends no lookup.
 
 ## What it adds
 
@@ -39,7 +39,7 @@ There are official InternetData client libraries available for many languages in
 
 Geolocation, anonymity, ownership, network, service and domain data for any IP address, AS or domain, by API or as databases you download.
 
-[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.internetdata.io/internetdata-public/brand/logo-dark.svg"><img src="https://s3.internetdata.io/internetdata-public/brand/logo.svg" alt="InternetData" height="40"/></picture>](https://internetdata.io/)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.internetdata.io/internetdata-public/brand/logo-dark.svg"><img src="https://s3.internetdata.io/internetdata-public/brand/logo.svg" alt="InternetData" height="40"/></picture>](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=qradar-plugin)
 
 ## License
 
