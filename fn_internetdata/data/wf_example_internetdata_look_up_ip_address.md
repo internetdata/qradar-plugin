@@ -43,11 +43,14 @@ else:
     abuse = content.get("abuse") or {}
     vpn = content.get("vpn") or {}
     detections = content.get("detections") or []
+    venue = content.get("place") or {}
+    kind = (venue.get("category") or "").replace("_", " ")
     place = u", ".join([part for part in [location.get("city"), location.get("region"), location.get("country_name") or location.get("country")] if part])
     rows = [
         (u"Detections", u", ".join(detections) if detections else u"none of the checks this key covers"),
         (u"VPN provider", vpn.get("provider_name")),
         (u"Location", place),
+        (u"Place", u"{0} ({1})".format(venue["name"], kind) if venue.get("name") and kind else venue.get("name")),
         (u"Network", u"AS{0} {1}".format(asn.get("asn"), asn.get("name") or u"") if asn.get("asn") else None),
         (u"Prefix", asn.get("prefix")),
         (u"Company", company.get("name")),

@@ -2,7 +2,7 @@
 
 [![license](https://img.shields.io/github/license/internetdata/qradar-plugin)](LICENSE)
 
-The [InternetData](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=qradar-plugin) app for IBM QRadar SOAR. It looks up an IP Address artifact from its Actions menu and writes the answer as a note on the incident: where the address is, its network and company, its abuse contact, and whether it's a VPN, a proxy, a Tor exit, a privacy relay or hosting.
+The [InternetData](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=qradar-plugin) app for IBM QRadar SOAR. It looks up an IP Address artifact from its Actions menu and writes the answer as a note on the incident: where the address is, the venue its network serves, its network and company, its abuse contact, and whether it's a VPN, a proxy, a Tor node, a privacy relay or hosting.
 
 ## Getting Started
 

@@ -62,20 +62,20 @@ Looks up an IP address with InternetData and writes the answer as a note on the 
 
 The answer covers:
 
-<br>- where the address is, to the city
+<br>- where the address is, to the city, and the venue its network serves
 
 <br>- the network and ASN announcing it, and the company that uses it
 
 <br>- its abuse contact
 
-<br>- whether it is a VPN, a residential, datacenter, ISP, mobile or public proxy, a Tor exit, a privacy relay or hosting
+<br>- whether it is a VPN, a residential, datacenter, ISP, mobile or public proxy, a Tor node, a privacy relay or hosting
 
 ### Key Features
 <!--
   List the Key Features of the Integration
 -->
 * Enriches an IP Address artifact from its Actions menu, and writes InternetData's answer as a note on the incident.
-* Lists each detection the address raised: a VPN, a Tor exit, a privacy relay, a residential, datacenter, ISP, mobile or public proxy, or hosting.
+* Lists each detection the address raised: a VPN, a Tor node, a privacy relay, a residential, datacenter, ISP, mobile or public proxy, or hosting.
 * Returns the whole answer to the workflow, from the location to the city to the network, company and abuse contact, for scripts and playbooks to act on.
 
 ---
@@ -176,7 +176,7 @@ The following table provides the settings you need to configure the app. These s
  ---
 
 ## Function - InternetData: Look Up IP Address
-Looks up an IP address with InternetData: its location, network and ASN, the company, the abuse contact, and whether it is a VPN, a proxy, a Tor exit, a privacy relay or hosting.
+Looks up an IP address with InternetData: its location, network and ASN, the company, the abuse contact, and whether it is a VPN, a proxy, a Tor node, a privacy relay or hosting.
 
 
 <details><summary>Inputs:</summary>
@@ -430,11 +430,14 @@ else:
     abuse = content.get("abuse") or {}
     vpn = content.get("vpn") or {}
     detections = content.get("detections") or []
+    venue = content.get("place") or {}
+    kind = (venue.get("category") or "").replace("_", " ")
     place = u", ".join([part for part in [location.get("city"), location.get("region"), location.get("country_name") or location.get("country")] if part])
     rows = [
         (u"Detections", u", ".join(detections) if detections else u"none of the checks this key covers"),
         (u"VPN provider", vpn.get("provider_name")),
         (u"Location", place),
+        (u"Place", u"{0} ({1})".format(venue["name"], kind) if venue.get("name") and kind else venue.get("name")),
         (u"Network", u"AS{0} {1}".format(asn.get("asn"), asn.get("name") or u"") if asn.get("asn") else None),
         (u"Prefix", asn.get("prefix")),
         (u"Company", company.get("name")),
