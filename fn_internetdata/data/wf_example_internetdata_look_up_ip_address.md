@@ -30,12 +30,15 @@ ip = results.get("inputs", {}).get("internetdata_ip") or artifact.value
 
 
 def cell(value):
-    return "-" if value in (None, "", []) else value
+    # The note is HTML, and whoever runs an address picks its hostname and company.
+    if value in (None, "", []):
+        return "-"
+    return u"{0}".format(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 if not results.get("success") or not content:
     incident.addNote(helper.createRichText(
-        u"<b>InternetData</b> could not look up <b>{0}</b>: {1}".format(ip, cell(results.get("reason")))))
+        u"<b>InternetData</b> could not look up <b>{0}</b>: {1}".format(cell(ip), cell(results.get("reason")))))
 else:
     location = content.get("location") or {}
     asn = content.get("asn") or {}
@@ -58,7 +61,7 @@ else:
         (u"Hostname", content.get("hostname")),
     ]
     body = u"".join([u"<tr><td><b>{0}</b></td><td>{1}</td></tr>".format(name, cell(value)) for name, value in rows])
-    incident.addNote(helper.createRichText(u"<b>InternetData</b> for <b>{0}</b><br><table>{1}</table>".format(ip, body)))
+    incident.addNote(helper.createRichText(u"<b>InternetData</b> for <b>{0}</b><br><table>{1}</table>".format(cell(ip), body)))
 
 ```
 
