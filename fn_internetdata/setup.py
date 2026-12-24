@@ -25,7 +25,7 @@ def snake_to_camel(word):
 setup(
     name="fn_internetdata",
     display_name="InternetData",
-    version="1.0.0",
+    version="1.0.1",
     license="MIT",
     author="InternetData",
     author_email="support@internetdata.io",

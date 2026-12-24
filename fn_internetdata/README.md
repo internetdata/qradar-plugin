@@ -383,7 +383,7 @@ results = {
     "execution_time_ms": 412,
     "host": "local",
     "package": "fn-internetdata",
-    "package_version": "1.0.0",
+    "package_version": "1.0.1",
     "timestamp": "2026-12-16 06:30:00",
     "version": "1.0"
   },

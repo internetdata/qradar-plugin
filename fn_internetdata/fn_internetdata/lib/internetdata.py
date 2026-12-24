@@ -8,7 +8,7 @@ import ipaddress
 from resilient_lib import IntegrationError
 
 PACKAGE_NAME = "fn_internetdata"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 USER_AGENT = "internetdata-qradar-soar/{0}".format(VERSION)
 API = "https://api.internetdata.io"
 TIMEOUT = 15
